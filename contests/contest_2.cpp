@@ -1,36 +1,36 @@
-#include <iostream>
-#include <vector>
-
+#include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    long long t;
-    cin >> t;
-    while (t--) {
-        int n;
-        cin >> n;
-        vector<long long> a(n), b(n);
-        for (int i = 0; i < n; i++) cin >> a[i];
-        for (int i = 0; i < n; i++) cin >> b[i];
+void solve() {
+    int n, k;
+    cin >> n >> k;
+    string s;
+    cin >> s;
 
-        bool ok = true;
-
-        for (int i = n - 1; i >= 0; i--) {
-            if (a[i] > b[i]) {
-                long long excess = a[i] - b[i];
-                if (i == 0) {
-                    ok = false;
-                    break;
-                }
-                a[i - 1] += excess;
+    int ans = 0;
+    for (int i = 0; i < n; i += k) {
+        bool has_zero = false;
+        for (int j = 0; j < k; j++) {
+            if (s[i + j] == '0') {
+                has_zero = true;
+                break;
             }
         }
-
-        if (ok) {
-            cout << "YES\n";
-        } else {
-            cout << "NO\n";
+        if (!has_zero) {
+            ans++;
         }
+    }
+    cout << ans << "\n";
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
     }
     return 0;
 }
